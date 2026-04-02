@@ -1,0 +1,139 @@
+<!--pages/detail/detail.wxml-->
+<scroll-view class="page-container" scroll-y refresher-enabled="{{true}}" refresher-triggered="{{refreshing}}" bindrefresherrefresh="onRefresh" refresher-background="#F5F9F6">
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading && !periodNumber}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">数据加载中...</text>
+  </view>
+
+  <!-- 错误状态 -->
+  <view class="error-state" wx:if="{{error && !loading}}">
+    <text class="error-icon">⚠️</text>
+    <text class="error-text">加载失败</text>
+    <text class="error-desc">{{errorMessage || '请检查网络连接后重试'}}</text>
+    <button class="btn-retry" bindtap="loadPeriodDetail">重新加载</button>
+  </view>
+
+  <!-- 正常内容 -->
+  <block wx:if="{{!loading && !error}}">
+    <!-- 顶部期数卡片 -->
+    <view class="period-header-card">
+      <view class="period-info">
+        <text class="period-number">{{periodNumber}}</text>
+        <text class="period-date">{{periodDate}}</text>
+      </view>
+      <view class="period-status status-{{periodStatus === '已开奖' ? 'open' : 'pending'}}">
+        <text class="status-text">{{periodStatus}}</text>
+      </view>
+    </view>
+
+    <!-- 核心数据卡片 -->
+    <view class="core-stats-card">
+      <view class="core-stat-item">
+        <text class="core-stat-label">参考号码</text>
+        <text class="core-stat-value">{{recommendCount}}</text>
+      </view>
+      <view class="core-stat-divider"></view>
+      <view class="core-stat-item highlight">
+        <text class="core-stat-label">匹配号码</text>
+        <text class="core-stat-value">{{hitCount}}</text>
+      </view>
+      <view class="core-stat-divider"></view>
+      <view class="core-stat-item highlight">
+        <text class="core-stat-label">匹配率</text>
+        <text class="core-stat-value">{{hitRate}}%</text>
+      </view>
+    </view>
+
+    <!-- 折叠面板：详细数据 -->
+    <view class="collapse-section">
+      <view class="collapse-header" bindtap="toggleDetail">
+        <text class="collapse-title">查看80个号码详情</text>
+        <text class="collapse-icon {{showDetail ? 'expanded' : ''}}">▼</text>
+      </view>
+      <view class="collapse-content {{showDetail ? 'show' : ''}}">
+        <view class="numbers-grid-container">
+          <view class="number-item {{item.type}}" wx:for="{{numbersGrid}}" wx:key="number" bindtap="onNumberTap" data-index="{{index}}">
+            <text class="number-label">{{item.label}}</text>
+            <text class="number-value">{{item.number}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 10个参考号码 -->
+    <view class="recommend-section">
+      <view class="section-header">
+        <text class="section-title">参考号码（10个）</text>
+        <text class="section-count">{{recommendNumbers.length}}个</text>
+      </view>
+      <view class="recommend-numbers">
+        <view class="recommend-number-item {{item.is_hit ? 'hit' : ''}}" wx:for="{{recommendNumbers}}" wx:key="number" bindtap="onRecommendNumberTap" data-index="{{index}}">
+          <text class="recommend-number-value">{{item.number}}</text>
+          <text class="recommend-number-tag" wx:if="{{item.source}}">{{item.source}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 高频号码 -->
+    <view class="hot-section">
+      <view class="section-header">
+        <text class="section-title">高频号码（≥2次）</text>
+        <text class="section-count">{{hotNumbers.length}}个，匹配{{hotHitCount}}个</text>
+      </view>
+      <view class="hot-numbers">
+        <view class="hot-number-item {{item.isHit ? 'is-hit' : ''}}" wx:for="{{hotNumbers}}" wx:key="number">
+          <text class="hot-number-value">{{item.number}}</text>
+          <text class="hot-number-count">{{item.count}}次</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 折叠面板：详细统计 -->
+    <view class="collapse-section">
+      <view class="collapse-header" bindtap="toggleStats">
+        <text class="collapse-title">查看详细统计数据</text>
+        <text class="collapse-icon {{showStats ? 'expanded' : ''}}">▼</text>
+      </view>
+      <view class="collapse-content {{showStats ? 'show' : ''}}">
+        <view class="stats-section">
+          <view class="stat-row">
+            <text class="stat-label">开机号匹配</text>
+            <text class="stat-value">{{machineHitCount}}个</text>
+          </view>
+          <view class="stat-row">
+            <text class="stat-label">试机号匹配</text>
+            <text class="stat-value">{{testHitCount}}个</text>
+          </view>
+          <view class="stat-row">
+            <text class="stat-label">金码匹配</text>
+            <text class="stat-value">{{goldHitCount}}个</text>
+          </view>
+          <view class="stat-row">
+            <text class="stat-label">关注码匹配</text>
+            <text class="stat-value">{{focusHitCount}}个</text>
+          </view>
+          <view class="stat-row">
+            <text class="stat-label">对应码匹配</text>
+            <text class="stat-value">{{correspondHitCount}}个</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 底部占位 -->
+  <view class="footer-placeholder"></view>
+</scroll-view>
+
+<!-- 底部工具栏 -->
+<view class="footer">
+  <button class="btn-refresh" bindtap="onRefresh">
+    <text class="btn-icon">🔄</text>
+    <text class="btn-text">刷新</text>
+  </button>
+  <button class="btn-share" bindtap="onShare">
+    <text class="btn-icon">📤</text>
+    <text class="btn-text">分享</text>
+  </button>
+</view>

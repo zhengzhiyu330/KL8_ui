@@ -1,0 +1,27 @@
+/**app.wxss**/
+/* 全局样式变量 */
+page {
+  background-color: #F5F9F6;
+  --primary-color: #4CAF50;
+  --primary-gradient: linear-gradient(135deg, #66BB6A 0%, #43A047 100%);
+  --secondary-color: #8BC34A;
+  --accent-color: #FF9800;
+  --danger-color: #EF5350;
+  --text-primary: #2E7D32;
+  --text-secondary: #666;
+  --text-light: #999;
+  --bg-card: #FFFFFF;
+  --bg-light: #F5F9F6;
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4rpx 16rpx rgba(76, 175, 80, 0.15);
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 200rpx 0;
+  box-sizing: border-box;
+}

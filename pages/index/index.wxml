@@ -1,0 +1,47 @@
+<!--pages/index/index.wxml-->
+<view class="page-container">
+  <!-- 欢迎卡片 -->
+  <view class="welcome-card">
+    <view class="logo-container">
+      <text class="logo-icon">📊</text>
+      <text class="logo-text">数据统计分析</text>
+    </view>
+
+    <view class="feature-list">
+      <view class="feature-item">
+        <view class="feature-icon">📈</view>
+        <view class="feature-info">
+          <text class="feature-title">历史数据</text>
+          <text class="feature-desc">快速查询期号历史</text>
+        </view>
+      </view>
+
+      <view class="feature-item">
+        <view class="feature-icon">🎯</view>
+        <view class="feature-info">
+          <text class="feature-title">智能匹配</text>
+          <text class="feature-desc">数据匹配率统计</text>
+        </view>
+      </view>
+
+      <view class="feature-item">
+        <view class="feature-icon">📊</view>
+        <view class="feature-info">
+          <text class="feature-title">高频分析</text>
+          <text class="feature-desc">识别高频号码趋势</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="tips-section">
+      <text class="tips-title">💡 温馨提示</text>
+      <text class="tips-text">本系统仅供数据统计分析使用</text>
+      <text class="tips-text">理性查看，仅供参考</text>
+    </view>
+
+    <button class="btn-start" bindtap="goToLottery">
+      <text class="btn-text">开始使用</text>
+      <text class="btn-arrow">›</text>
+    </button>
+  </view>
+</view>

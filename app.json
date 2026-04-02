@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/lottery/lottery",
+    "pages/detail/detail"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#E8F5E9",
+    "navigationBarTitleText": "数据统计分析",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F9F6"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

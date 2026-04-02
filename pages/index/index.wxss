@@ -1,0 +1,155 @@
+/* pages/index/index.wxss */
+page {
+  background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-container {
+  width: 100%;
+  padding: 40rpx 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 欢迎卡片 */
+.welcome-card {
+  background-color: #FFFFFF;
+  border-radius: 32rpx;
+  padding: 60rpx 48rpx;
+  width: 100%;
+  box-shadow: 0 8rpx 32rpx rgba(76, 175, 80, 0.2);
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Logo区域 */
+.logo-container {
+  text-align: center;
+  margin-bottom: 60rpx;
+}
+
+.logo-icon {
+  font-size: 96rpx;
+  display: block;
+  margin-bottom: 24rpx;
+}
+
+.logo-text {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #2E7D32;
+  display: block;
+}
+
+/* 功能列表 */
+.feature-list {
+  margin-bottom: 60rpx;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F5F5F5;
+  transition: all 0.3s ease;
+}
+
+.feature-item:last-child {
+  border-bottom: none;
+}
+
+.feature-icon {
+  font-size: 48rpx;
+  margin-right: 24rpx;
+  width: 80rpx;
+  text-align: center;
+}
+
+.feature-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.feature-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2E7D32;
+}
+
+.feature-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 提示区域 */
+.tips-section {
+  background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 40rpx;
+  text-align: center;
+}
+
+.tips-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #2E7D32;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.tips-text {
+  font-size: 24rpx;
+  color: #666;
+  display: block;
+  line-height: 1.6;
+}
+
+/* 开始按钮 */
+.btn-start {
+  width: 100%;
+  background: linear-gradient(135deg, #66BB6A 0%, #43A047 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 48rpx;
+  padding: 28rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  box-shadow: 0 8rpx 24rpx rgba(76, 175, 80, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-start:active {
+  transform: scale(0.95);
+  box-shadow: 0 4rpx 16rpx rgba(76, 175, 80, 0.3);
+}
+
+.btn-text {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.btn-arrow {
+  font-size: 40rpx;
+  font-weight: 300;
+}
