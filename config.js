@@ -10,7 +10,7 @@ const CONFIG = {
 
   // 生产环境 - 部署时替换为你的域名
   production: {
-    baseURL: 'https://api.zhstpbf.cn',
+    baseURL: 'https://47.93.200.248',
     timeout: 10000
   }
 }
